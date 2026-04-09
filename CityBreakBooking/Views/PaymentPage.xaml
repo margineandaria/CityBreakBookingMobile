@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CityBreakBooking.Views.PaymentPage"
+             Title="Secure Payment">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <Frame BackgroundColor="#F8F9FA" Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Summary" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="{Binding TripTitle}" FontSize="16" />
+                    <Label Text="{Binding NumberOfPersons, StringFormat='Guests: {0}'}" TextColor="Gray" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <VerticalStackLayout Spacing="15">
+                <Entry x:Name="CardName" Placeholder="Cardholder Name" />
+                <Entry x:Name="CardNumber" Placeholder="Card Number" Keyboard="Numeric" MaxLength="16" />
+                <HorizontalStackLayout Spacing="10">
+                    <Entry x:Name="Expiry" Placeholder="MM/YY" WidthRequest="150" />
+                    <Entry x:Name="Cvv" Placeholder="CVV" IsPassword="True" WidthRequest="150" Keyboard="Numeric" MaxLength="3" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <Button Text="Complete Payment" 
+                    Clicked="OnCompletePaymentClicked" 
+                    BackgroundColor="#2E7D32" 
+                    TextColor="White" 
+                    HeightRequest="50" 
+                    CornerRadius="10" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

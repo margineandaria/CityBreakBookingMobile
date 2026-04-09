@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:CityBreakBooking.Models"
+             x:Class="CityBreakBooking.Views.ReservationsPage"
+             Title="My Bookings">
+
+    <Grid RowDefinitions="Auto, *">
+        <Label Text="Booking History" 
+               FontSize="22" FontAttributes="Bold" 
+               Margin="20,15" Grid.Row="0"/>
+
+        <CollectionView x:Name="ReservationsCollection" Grid.Row="1" Margin="10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Reservation">
+                    <Frame Margin="8" Padding="15" CornerRadius="12" HasShadow="True" BorderColor="#E0E0E0">
+                        <VerticalStackLayout Spacing="8">
+                            
+                            <Label Text="{Binding TripTitle}" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#2B3C51"/>
+                            
+                            <HorizontalStackLayout Spacing="10">
+                                <Label Text="Guests:" TextColor="Gray" />
+                                <Label Text="{Binding NumberOfPersons}" FontAttributes="Bold" />
+                            </HorizontalStackLayout>
+
+                            <Frame Padding="8,4" HorizontalOptions="Start" CornerRadius="5" HasShadow="False">
+                                <Frame.Triggers>
+                                    <DataTrigger TargetType="Frame" Binding="{Binding Status}" Value="Paid">
+                                        <Setter Property="BackgroundColor" Value="#E8F5E9" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Frame" Binding="{Binding Status}" Value="Pending">
+                                        <Setter Property="BackgroundColor" Value="#FFF3E0" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Frame" Binding="{Binding Status}" Value="Cancelled">
+                                        <Setter Property="BackgroundColor" Value="#FFEBEE" />
+                                    </DataTrigger>
+                                </Frame.Triggers>
+                                
+                                <Label Text="{Binding Status}" FontSize="13" FontAttributes="Bold">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="Paid">
+                                            <Setter Property="TextColor" Value="Green" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="Pending">
+                                            <Setter Property="TextColor" Value="DarkGoldenrod" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="Cancelled">
+                                            <Setter Property="TextColor" Value="Red" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                            </Frame>
+
+                            <HorizontalStackLayout Spacing="10" Margin="0,10,0,0">
+                                <Button Text="Pay" 
+                                        Clicked="OnPayClicked"
+                                        BackgroundColor="#2E7D32"
+                                        TextColor="White"
+                                        HeightRequest="40"
+                                        FontSize="12">
+                                    <Button.Triggers>
+                                        <DataTrigger TargetType="Button" Binding="{Binding Status}" Value="Paid">
+                                            <Setter Property="IsEnabled" Value="False" />
+                                            <Setter Property="Opacity" Value="0.5" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+                                
+                                <Button Text="Delete" 
+                                        Clicked="OnDeleteClicked"
+                                        BackgroundColor="#C62828"
+                                        TextColor="White"
+                                        HeightRequest="40"
+                                        FontSize="12" />
+                            </HorizontalStackLayout>
+
+                            <Label Text="{Binding Id, StringFormat='Booking ID: #CB-{0}'}" 
+                                   FontSize="11" TextColor="Silver" HorizontalOptions="End"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

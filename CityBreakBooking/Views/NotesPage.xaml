@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:CityBreakBooking.Models"
+             x:Class="CityBreakBooking.Views.NotesPage"
+             Title="My Notes">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
+        
+        <Label Text="Travel Journal" 
+               FontSize="24" 
+               FontAttributes="Bold" 
+               Grid.Row="0" 
+               Margin="0,0,0,10"/>
+
+        <CollectionView x:Name="NotesCollection" 
+                        Grid.Row="1"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:TripNote">
+                    <Frame Margin="0,8" Padding="15" CornerRadius="10" HasShadow="True">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="{Binding Title}" 
+                                   FontSize="18" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#2B3C51" />
+                            
+                            <Label Text="{Binding Content}" 
+                                   FontSize="14" 
+                                   TextColor="#444444" />
+                            
+                            <HorizontalStackLayout Spacing="10" Margin="0,10,0,0">
+                                <Button Text="Edit" 
+                                        Clicked="OnEditNoteClicked"
+                                        BackgroundColor="#2196F3"
+                                        TextColor="White"
+                                        HeightRequest="35"
+                                        FontSize="12"/>
+                                <Button Text="Delete" 
+                                        Clicked="OnDeleteNoteClicked"
+                                        BackgroundColor="Pink"
+                                        TextColor="DarkRed"
+                                        HeightRequest="35"
+                                        FontSize="12"/>
+                            </HorizontalStackLayout>
+
+                            <Label Text="{Binding CreatedAt, StringFormat='{0:dd/MM/yyyy HH:mm}'}" 
+                                   FontSize="11" 
+                                   TextColor="Gray" 
+                                   HorizontalOptions="End" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Add a note" 
+                Clicked="OnAddNoteClicked" 
+                Grid.Row="2"
+                BackgroundColor="#2196F3" 
+                TextColor="White" 
+                HeightRequest="50"
+                CornerRadius="10"
+                Margin="0,10,0,0" />
+        
+    </Grid>
+</ContentPage>

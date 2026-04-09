@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CityBreakBooking.Views.LoginPage"
+             Title="Login">
+
+    <VerticalStackLayout Padding="30" Spacing="15" VerticalOptions="Center">
+        <Label Text="Welcome to CityBreak" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" />
+        <Label Text="Please login to continue" TextColor="Gray" HorizontalOptions="Center" />
+        
+        <Entry x:Name="UsernameEntry" Placeholder="Username" />
+        <Entry x:Name="PasswordEntry" Placeholder="Password" IsPassword="True" />
+        
+        <Button Text="Login" 
+                Clicked="OnLoginClicked" 
+                BackgroundColor="#2E7D32" 
+                TextColor="White" 
+                HeightRequest="50"
+                CornerRadius="10" />
+        
+        <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+            <Label Text="Don't have an account?" VerticalOptions="Center" />
+            <Button Text="Register" 
+                    Clicked="OnGoToRegisterClicked" 
+                    BackgroundColor="Transparent" 
+                    TextColor="#2196F3" />
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>

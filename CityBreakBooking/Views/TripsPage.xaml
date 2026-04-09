@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:CityBreakBooking.Models"
+             x:Class="CityBreakBooking.Views.TripsPage"
+             Title="City Break Offers">
+
+    <Grid RowDefinitions="Auto, *">
+        <Label Text="Choose your city break" 
+               FontSize="22" FontAttributes="Bold" 
+               Margin="20,15" Grid.Row="0"/>
+
+        <CollectionView x:Name="TripsCollection" 
+                        Grid.Row="1" 
+                        Margin="10"
+                        SelectionMode="None">
+            
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Trip">
+                    <Frame Margin="8" Padding="15" CornerRadius="12" HasShadow="True">
+                        <VerticalStackLayout Spacing="10">
+                            <Image Source="{Binding ImageUrl}" Aspect="AspectFill" HeightRequest="150" />
+            
+                            <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold" />
+                            
+                            <HorizontalStackLayout Spacing="5">
+                                <Label Text="{Binding StartDate, StringFormat='{0:dd MMM}'}" FontSize="13" TextColor="Gray" />
+                                <Label Text="-" FontSize="13" TextColor="Gray" />
+                                <Label Text="{Binding EndDate, StringFormat='{0:dd MMM 2026}'}" FontSize="13" TextColor="Gray" />
+                            </HorizontalStackLayout>
+
+                            <Label Text="{Binding PricePerPerson, StringFormat='{0:F2} EUR'}" 
+                                   TextColor="Green" 
+                                   FontSize="16"
+                                   FontAttributes="Bold"/>
+                            
+                            <Button Text="View Details" 
+                                    Clicked="OnViewDetailsClicked" 
+                                    BackgroundColor="#2196F3" 
+                                    TextColor="White"
+                                    CornerRadius="8"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
